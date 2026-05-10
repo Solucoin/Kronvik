@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timewarp TCG — Pokémon Accessoires</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #1D9E75;
+      --green-light: #E1F5EE;
+      --green-dark: #0F6E56;
+      --green-darker: #085041;
+      --gold: #EF9F27;
+      --gold-light: #FAEEDA;
+      --gold-dark: #412402;
+      --coral: #D85A30;
+      --text: #2C2C2A;
+      --text-muted: #5F5E5A;
+      --bg: #F8FAF9;
+      --white: #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --purple-light: #EEEDFE;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--green-darker);
+      letter-spacing: 1px;
+    }
+    .logo span { color: var(--gold); }
+
+    nav ul {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    nav ul li a {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover { color: var(--green); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .nav-search {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      width: 180px;
+      outline: none;
+    }
+    .nav-search:focus { border-color: var(--green); }
+
+    .cart-btn {
+      background: var(--green);
+      color: white;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--green-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #085041 0%, #1D9E75 55%, #0F6E56 100%);
+      padding: 6rem 2.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-circle1 {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.04);
+      top: -250px; right: -150px;
+    }
+    .hero-circle2 {
+      position: absolute;
+      width: 450px; height: 450px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.04);
+      bottom: -180px; left: -80px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(239,159,39,0.18);
+      color: #FAC775;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(239,159,39,0.3);
+      margin-bottom: 1.6rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 1.3rem;
+    }
+    .hero h1 span { color: #FAC775; }
+
+    .hero p {
+      color: rgba(255,255,255,0.75);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.75;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--gold-dark);
+      border: none;
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+    /* ── TRUST BADGES ── */
+    .trust-badges {
+      display: flex;
+      gap: 2.5rem;
+      padding: 1.8rem 2.5rem;
+      justify-content: center;
+      background: var(--green-light);
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(29,158,117,0.15);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--green-darker);
+      font-weight: 500;
+    }
+    .trust-item i { font-size: 18px; }
+
+    /* ── SECTIONS ── */
+    .section-wrap {
+      padding: 4.5rem 2.5rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-link {
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .section-link:hover { color: var(--green-dark); }
+
+    /* ── CATEGORIES ── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+      text-align: center;
+    }
+    .cat-card:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+    }
+    .cat-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+    .cat-name { font-weight: 500; font-size: 15px; color: var(--text); margin-bottom: 5px; }
+    .cat-count { font-size: 12px; color: var(--text-muted); }
+
+    /* ── PRODUCTS ── */
+    .products-bg {
+      background: var(--white);
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: var(--white);
+    }
+    .product-card:hover {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transform: translateY(-4px);
+    }
+
+    .product-img {
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: white;
+    }
+    .badge-new { background: var(--green); }
+    .badge-sale { background: var(--coral); }
+    .badge-hot { background: #7F77DD; }
+
+    .product-info {
+      padding: 1rem 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+    .product-name { font-weight: 500; font-size: 14px; margin-bottom: 5px; color: var(--text); }
+    .product-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+
+    .price { font-weight: 500; font-size: 16px; color: var(--green-darker); }
+    .price-old { font-size: 12px; color: var(--text-muted); text-decoration: line-through; margin-left: 6px; }
+
+    .add-btn {
+      background: var(--green-light);
+      color: var(--green-darker);
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      line-height: 1;
+    }
+    .add-btn:hover { background: #9FE1CB; }
+
+    /* ── FEATURED BANNER ── */
+    .featured-banner {
+      background: linear-gradient(135deg, #3C3489, #7F77DD);
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 4rem 0 0;
+    }
+    .featured-text h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 20px;
+      color: white;
+      margin-bottom: 0.7rem;
+    }
+    .featured-text p { color: rgba(255,255,255,0.75); font-size: 14px; max-width: 380px; line-height: 1.7; }
+    .featured-btn {
+      background: white;
+      color: #3C3489;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .featured-btn:hover { opacity: 0.9; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: linear-gradient(100deg, #085041, #1D9E75 60%);
+      padding: 4rem 2.5rem;
+      text-align: center;
+      color: white;
+    }
+    .newsletter h2 {
+      font-family: 'Orbitron', monospace;
+      font-size: 22px;
+      margin-bottom: 0.8rem;
+    }
+    .newsletter p {
+      font-size: 15px;
+      opacity: 0.78;
+      margin-bottom: 2rem;
+    }
+    .email-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .email-input {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .email-input::placeholder { color: rgba(255,255,255,0.5); }
+    .email-input:focus { border-color: rgba(255,255,255,0.5); }
+    .email-btn {
+      background: var(--gold);
+      color: var(--gold-dark);
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .email-btn:hover { opacity: 0.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #2C2C2A;
+      color: rgba(255,255,255,0.55);
+      padding: 3.5rem 2.5rem 1.8rem;
+    }
+    .footer-inner { max-width: 1140px; margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 20px;
+      color: white;
+      margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-desc { font-size: 13px; line-height: 1.75; }
+
+    .footer-heading {
+      font-size: 11px;
+      font-weight: 500;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links li a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.48);
+      transition: color 0.2s;
+    }
+    .footer-links li a:hover { color: rgba(255,255,255,0.9); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .payment-methods {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .pay-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .nav-search { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .trust-badges { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">TIME<span>WARP</span></div>
+    <ul>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Sleeves</a></li>
+      <li><a href="#">Binders</a></li>
+      <li><a href="#">Acryl</a></li>
+      <li><a href="#">Sale</a></li>
+    </ul>
+    <div class="nav-right">
+      <input class="nav-search" type="text" placeholder="Zoeken..." />
+      <button class="cart-btn">
+        <i class="ti ti-shopping-cart"></i>
+        Winkelwagen (0)
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-circle1"></div>
+    <div class="hero-circle2"></div>
+    <div class="hero-badge">✦ Celebi's Favourite Shop ✦</div>
+    <h1>Protect Your<br><span>Collection</span></h1>
+    <p>Premium Pokémon sleeves, binders, hardsleeves en acryl standaards — alles voor de serieuze verzamelaar.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary">Bekijk collectie</button>
+      <button class="btn-secondary">Nieuw binnen →</button>
+    </div>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <div class="trust-badges">
+    <div class="trust-item"><i class="ti ti-truck"></i> Gratis verzending vanaf €40</div>
+    <div class="trust-item"><i class="ti ti-shield-check"></i> Veilig betalen</div>
+    <div class="trust-item"><i class="ti ti-refresh"></i> 30 dagen retour</div>
+    <div class="trust-item"><i class="ti ti-star"></i> 4.9/5 klantbeoordeling</div>
+    <div class="trust-item"><i class="ti ti-package"></i> Snelle levering</div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="section-title">Categorieën</span>
+      <a class="section-link" href="#">Alles bekijken →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <span class="cat-icon">🛡️</span>
+        <div class="cat-name">Sleeves</div>
+        <div class="cat-count">42 producten</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">💎</span>
+        <div class="cat-name">Hardsleeves</div>
+        <div class="cat-count">18 producten</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">📗</span>
+        <div class="cat-name">Binders</div>
+        <div class="cat-count">24 producten</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">🔲</span>
+        <div class="cat-name">Acryl Standaards</div>
+        <div class="cat-count">31 producten</div>
+      </div>
+      <div class="cat-card">
+        <span class="cat-icon">📦</span>
+        <div class="cat-name">Bundles</div>
+        <div class="cat-count">9 producten</div>
+      </div>
+    </div>
+
+    <!-- FEATURED BANNER -->
+    <div class="featured-banner">
+      <div class="featured-text">
+        <h3>Bundel Deal — Sleeve + Binder</h3>
+        <p>Combineer een Dragon Shield sleeve-set met een Ultra Pro binder en bespaar 15% op je volledige bestelling.</p>
+      </div>
+      <button class="featured-btn">Deal bekijken →</button>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="products-bg">
+    <div class="section-wrap" style="padding-top: 0; padding-bottom: 0;">
+      <div class="section-header">
+        <span class="section-title">Populaire producten</span>
+        <a class="section-link" href="#">Meer zien →</a>
+      </div>
+      <div class="product-grid">
+
+        <div class="product-card">
+          <div class="product-img" style="background: #E1F5EE;">
+            🛡️
+            <span class="badge badge-new">Nieuw</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Dragon Shield Matte Sleeve</div>
+            <div class="product-sub">100 stuks · Pokémon maat</div>
+            <div class="product-footer">
+              <div><span class="price">€12,99</span></div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background: #FAEEDA;">
+            📗
+            <span class="badge badge-hot">Bestseller</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Ultra Pro 9-Pocket Binder</div>
+            <div class="product-sub">360 kaarten · zwart</div>
+            <div class="product-footer">
+              <div><span class="price">€18,50</span></div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background: #EEEDFE;">
+            💎
+            <span class="badge badge-sale">Sale</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">KMC Hardsleeve Perfect Fit</div>
+            <div class="product-sub">100 stuks · inner sleeve</div>
+            <div class="product-footer">
+              <div>
+                <span class="price">€7,99</span>
+                <span class="price-old">€9,99</span>
+              </div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background: #E1F5EE;">
+            🔲
+          </div>
+          <div class="product-info">
+            <div class="product-name">Acryl Kaartstandaard Display</div>
+            <div class="product-sub">Set van 5 · transparant</div>
+            <div class="product-footer">
+              <div><span class="price">€14,95</span></div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background: #FAECE7;">
+            🎴
+            <span class="badge badge-new">Nieuw</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Pokémon Card Sleeves — Forest</div>
+            <div class="product-sub">65 stuks · standaard maat</div>
+            <div class="product-footer">
+              <div><span class="price">€8,49</span></div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background: #E6F1FB;">
+            📦
+            <span class="badge badge-sale">-20%</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Starter Bundle — Sleeve + Binder</div>
+            <div class="product-sub">Compleet beginpakket</div>
+            <div class="product-footer">
+              <div>
+                <span class="price">€24,99</span>
+                <span class="price-old">€31,49</span>
+              </div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background: #EAF3DE;">
+            🗂️
+          </div>
+          <div class="product-info">
+            <div class="product-name">Vault X Premium Binder 12-Pocket</div>
+            <div class="product-sub">480 kaarten · groen</div>
+            <div class="product-footer">
+              <div><span class="price">€27,95</span></div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img" style="background: #FBEAF0;">
+            🔮
+            <span class="badge badge-hot">Top</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">Acryl Graded Card Frame</div>
+            <div class="product-sub">PSA / BGS formaat</div>
+            <div class="product-footer">
+              <div><span class="price">€11,50</span></div>
+              <button class="add-btn">+</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <h2>Blijf op de hoogte</h2>
+    <p>Ontvang als eerste nieuws over nieuwe producten en exclusieve deals.</p>
+    <div class="email-row">
+      <input class="email-input" type="email" placeholder="jouw@email.com" />
+      <button class="email-btn">Inschrijven</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">TIME<span>WARP</span></div>
+          <div class="footer-desc">Jouw Belgische webshop voor premium Pokémon kaartbescherming en collectie-accessoires. Geïnspireerd door Celebi — tijdloos, groen en altijd klaar voor de volgende zet.</div>
+        </div>
+        <div>
+          <div class="footer-heading">Shop</div>
+          <ul class="footer-links">
+            <li><a href="#">Sleeves</a></li>
+            <li><a href="#">Hardsleeves</a></li>
+            <li><a href="#">Binders</a></li>
+            <li><a href="#">Acryl standaards</a></li>
+            <li><a href="#">Bundles</a></li>
+            <li><a href="#">Sale</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Info</div>
+          <ul class="footer-links">
+            <li><a href="#">Over ons</a></li>
+            <li><a href="#">Verzending</a></li>
+            <li><a href="#">Retourneren</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Algemene voorwaarden</a></li>
+            <li><a href="#">Privacybeleid</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:info@timewarp.be">info@timewarp.be</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Timewarp TCG. Alle rechten voorbehouden.</span>
+        <div class="payment-methods">
+          <span class="pay-badge">Visa</span>
+          <span class="pay-badge">Mastercard</span>
+          <span class="pay-badge">Bancontact</span>
+          <span class="pay-badge">iDEAL</span>
+          <span class="pay-badge">PayPal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
